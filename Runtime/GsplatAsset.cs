@@ -61,15 +61,18 @@ namespace Gsplat
         public int SHPropertyCount = 0;
         public int PositionOffset = -1;
         public int ColorOffset = -1;
-        public int SHOffset = -1;
         /// <summary>
-        /// Property index of each f_rest_k, by k. Readers must use this rather than SHOffset + k: some exporters
+        /// Property index of each f_rest_k, by k. Readers must use this rather than SHOffsets[0] + k: some exporters
         /// (e.g. Brush) write the f_rest properties in lexicographic order (f_rest_0, f_rest_1, f_rest_10, ...).
         /// </summary>
-        public List<int> SHOffsets = new List<int>();
+        public Dictionary<int, int> SHOffsets = new();
+        public bool SHOffsetsValid => SHOffsets.Count == SHPropertyCount &&
+            (SHOffsets.Count == 0 || (SHOffsets.Keys.Min() == 0 && SHOffsets.Keys.Max() == SHOffsets.Count - 1));
         public int OpacityOffset = -1;
         public int ScaleOffset = -1;
         public int RotationOffset = -1;
+        public bool Valid => PositionOffset != -1 && ColorOffset != -1 && OpacityOffset != -1 &&
+            ScaleOffset != -1 && RotationOffset != -1 && SHOffsetsValid;
 
         /// <summary>
         /// Read each line, used for header reading.
@@ -119,9 +122,6 @@ namespace Gsplat
                     case "f_dc_0":
                         ColorOffset = PropertyCount;
                         break;
-                    case "f_rest_0":
-                        SHOffset = PropertyCount;
-                        break;
                     case "opacity":
                         OpacityOffset = PropertyCount;
                         break;
@@ -133,9 +133,8 @@ namespace Gsplat
                         break;
                 }
 
-                if (tokens[2].StartsWith("f_rest_") && int.TryParse(tokens[2].Substring(7), out var k))
+                if (tokens[2].StartsWith("f_rest_") && int.TryParse(tokens[2][7..], out var k))
                 {
-                    while (SHOffsets.Count <= k) SHOffsets.Add(-1);
                     SHOffsets[k] = PropertyCount;
                     SHPropertyCount++;
                 }

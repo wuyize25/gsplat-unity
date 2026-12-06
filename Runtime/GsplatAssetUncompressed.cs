@@ -155,9 +155,7 @@ namespace Gsplat
             if (SHBands > 4 || GsplatUtils.SHBandsToCoefficientCount(SHBands) * 3 != plyInfo.SHPropertyCount)
                 throw new NotSupportedException($"unexpected SH property count {plyInfo.SHPropertyCount}");
 
-            if (plyInfo.PositionOffset == -1 || plyInfo.ColorOffset == -1 || plyInfo.OpacityOffset == -1 ||
-                plyInfo.ScaleOffset == -1 || plyInfo.RotationOffset == -1 ||
-                plyInfo.SHOffsets.Contains(-1))
+            if (!plyInfo.Valid)
                 throw new NotSupportedException("missing required properties in PLY header");
 
             var (posXSign, posYSign, posZSign) = GsplatUtils.AxisSigns(sourceCoordinates);

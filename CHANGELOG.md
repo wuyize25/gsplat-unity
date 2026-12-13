@@ -13,7 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Fixed default shader and material loading when the package is embedded or installed at a nonstandard path.
+- Fixed default shader and material loading when the package is embedded or installed at a nonstandard path. ([#47](https://github.com/wuyize25/gsplat-unity/pull/47) by [@azrogers](https://github.com/azrogers))
+
 - Fixed a bug in `GsplatImporterEditor` where if the user selected one `.spz` file and then one `.ply` file, it would show `.ply` only options to the user. ([#43](https://github.com/wuyize25/gsplat-unity/pull/43) by [@amheuer](https://github.com/amheuer))
 
 - Fixed PLY SH coefficient loading to use each `f_rest_k` property's name rather than assuming coefficient properties are ordered numerically. ([#46](https://github.com/wuyize25/gsplat-unity/pull/46) by [@phoria-sam-tg](https://github.com/phoria-sam-tg))
